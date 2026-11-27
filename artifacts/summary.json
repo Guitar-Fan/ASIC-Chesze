@@ -1,0 +1,26 @@
+{
+  "run": "src/runs/RUN_2026-11-25_03-21-55",
+  "clock_hz": 10000000,
+  "pdk": "gf180mcuD",
+  "metrics": {
+    "design__die__area": 54400,
+    "design__instance__area__stdcell": 14288.6,
+    "design__instance__count__stdcell": 759,
+    "magic__drc_error__count": 0,
+    "route__drc_errors": 0,
+    "design__lvs_error__count": 0,
+    "route__antenna_violation__count": 0,
+    "design__max_cap_violation__count": 0,
+    "design__max_fanout_violation__count": 0,
+    "design__max_slew_violation__count": 0,
+    "timing__setup_vio__count": 0,
+    "timing__hold_vio__count": 0,
+    "timing__setup__ws": 51.510633660919446,
+    "timing__hold__ws": 0.16288981735609484
+  },
+  "limitations": [
+    "KLayout DRC skipped: GF180 runset unavailable; Magic DRC ran",
+    "Not Tiny Tapeout precheck/signoff",
+    "FPGA hardware demonstration and logic-analyzer capture still required"
+  ]
+}

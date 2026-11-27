@@ -1,0 +1,23 @@
+name: RTL tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update -qq && sudo apt-get install -y iverilog verilator yosys make
+      - run: make -C test all synth
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r test/requirements.txt
+      - run: make -C test -f Makefile.cocotb
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: simulation
+          path: |
+            build/robot_monitor.vcd
+            build/synthesis.log
+            test/results.xml
+            test/tb.fst

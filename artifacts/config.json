@@ -1,0 +1,21 @@
+{
+  "DESIGN_NAME": "tt_um_guitarfan_robot_monitor",
+  "VERILOG_FILES": [
+    "dir::tt_um_guitarfan_robot_monitor.sv"
+  ],
+  "PDK": "gf180mcuD",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 100,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": "0 0 340 160",
+  "FP_CORE_UTIL": 40,
+  "CTS_SINK_CLUSTERING_SIZE": 16,
+  "CTS_SINK_CLUSTERING_MAX_DIAMETER": 160,
+  "CTS_DISTANCE_BETWEEN_BUFFERS": 60,
+  "CTS_CLK_BUFFERS": [
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_2",
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_4"
+  ],
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 30
+}

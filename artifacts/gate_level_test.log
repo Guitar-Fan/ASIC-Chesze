@@ -1,0 +1,27 @@
+make: Entering directory '/vercel/sandbox/workspace/ASIC-Chesze/test'
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/vercel/sandbox/workspace/ASIC-Chesze/test'
+/usr/bin/iverilog -o sim_build/gl/sim.vvp -s tb -g2012 -DGL_TEST -DFUNCTIONAL -DLOCAL_NETLIST -DSIM -DUNIT_DELAY=#1 -I/vercel/sandbox/workspace/ASIC-Chesze/test/../src -f sim_build/gl/cmds.f  /vercel/.ciel/ciel/gf180mcu/versions/1e3554706ddbb2529193bdabbc7128296f3cb44a/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v /vercel/.ciel/ciel/gf180mcu/versions/1e3554706ddbb2529193bdabbc7128296f3cb44a/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v /vercel/sandbox/workspace/ASIC-Chesze/test/gate_level_netlist.v /vercel/sandbox/workspace/ASIC-Chesze/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /tmp/chesze-py313/lib/python3.13/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/gl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.13.0rc1 interpreter at /tmp/chesze-py313/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795577039
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /tmp/chesze-py313/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_robot_monitor (1/1)
+113030.00ns INFO     cocotb.regression                  test.test_robot_monitor passed
+113030.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test.test_robot_monitor        PASS      113030.00           0.13     839096.87  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0             113030.00           0.14     830038.29  **
+                                                        **************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make[1]: Leaving directory '/vercel/sandbox/workspace/ASIC-Chesze/test'
+make: Leaving directory '/vercel/sandbox/workspace/ASIC-Chesze/test'

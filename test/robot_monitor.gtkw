@@ -1,0 +1,16 @@
+[*] Robotics trigger monitor
+[dumpfile] "../build/robot_monitor.vcd"
+[timestart] 0
+[treeopen] robot_monitor_tb.
+@28
+robot_monitor_tb.clk
+robot_monitor_tb.rst_n
+robot_monitor_tb.ena
+@22
+robot_monitor_tb.ui_in[7:0]
+robot_monitor_tb.uo_out[7:0]
+robot_monitor_tb.dut.config_reg[15:0]
+robot_monitor_tb.dut.timer_count[15:0]
+@28
+robot_monitor_tb.dut.triggered
+robot_monitor_tb.dut.trigger_pulse

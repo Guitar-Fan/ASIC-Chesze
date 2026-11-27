@@ -1,0 +1,18 @@
+make: Entering directory '/vercel/sandbox/workspace/ASIC-Chesze/test'
+verilator --lint-only --Wall --top-module tt_um_guitarfan_robot_monitor ../src/tt_um_guitarfan_robot_monitor.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 0.024 MB sources in 2 modules, into 0.034 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.017 s (elab=0.003, cvt=0.006, bld=0.000); cpu 0.011 s on 1 threads; alloced 7.914 MB
+mkdir -p ../build
+iverilog -g2012 -Wall -s robot_monitor_tb -o ../build/robot_monitor.vvp ../src/tt_um_guitarfan_robot_monitor.sv robot_monitor_tb.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module tt_um_guitarfan_robot_monitor declared here: ../src/tt_um_guitarfan_robot_monitor.sv:3
+vvp ../build/robot_monitor.vvp
+VCD info: dumpfile ../build/robot_monitor.vcd opened for output.
+PASS: 85829 checks; 1314 trigger pulses
+robot_monitor_tb.sv:111: $finish called at 18489451000 (1ps)
+mkdir -p ../build
+yosys -p 'read_verilog -sv ../src/tt_um_guitarfan_robot_monitor.sv; synth -top tt_um_guitarfan_robot_monitor; check -assert; stat' > ../build/synthesis.log
+make: Leaving directory '/vercel/sandbox/workspace/ASIC-Chesze/test'

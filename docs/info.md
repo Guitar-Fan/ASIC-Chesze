@@ -1,25 +1,11 @@
-# Ultimate Chess Clock
+## How it works
 
-The active design is a two-player chess clock with configurable minutes,
-seconds, increment, player-turn controls, pause behavior, BCD time displays,
-and timeout status.
+Four synchronized logic inputs feed a masked pattern comparator, a selected-channel edge detector and a 16-bit consecutive-high counter. A programmable mode selects which event latches TRIGGER. This is diagnostic hardware, not a safety interlock.
 
-## Status
+## How to test
 
-- RTL: draft in `src/ultimate_chess_clock.sv`
-- Tiny Tapeout wrapper scaffold: `src/tt_um_guitarfan_ultimate_chess_clock.v`
-- Testbench: draft in `test/ultimate_chess_clock_tb.sv`
-- Physical config: `src/config.json`
-- Target PDK: GF180MCU
-- Target tile: `160 x 100 um`
-- FPGA status: not yet tested
-- Physical status: the earlier majority-vote design has a reference GF180 run;
-  the chess-clock design still needs its own successful hardening run
+Run the SystemVerilog regression with make -C test all synth and the Cocotb smoke test using test/Makefile.cocotb. On FPGA, provide 10 MHz and reset, shift configuration with ARM low, commit, arm, then generate the selected pattern/edge/pulse. Observe latched and pulse outputs with a logic analyzer. Detailed pin mapping and configuration are in the repository README. Actual FPGA hardware testing has not yet been performed.
 
-## Known issues
+## External hardware
 
-The current testbench and RTL need an explicit pause/resume contract. The
-SystemVerilog testbench also needs waveform dump commands and a simulator
-compatible with its task argument style. The wrapper is currently a scaffold;
-its pin allocation and internal instantiation must be completed before
-submission.
+Logic-level test source and logic analyzer; optional MCU for configuration. Match voltage levels and share ground. Do not connect motor voltages directly.

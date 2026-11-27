@@ -1,43 +1,37 @@
-# Draft metadata. Replace with the exact current Tiny Tapeout GF180MCU
-# metadata schema before submission.
-yaml_version: 6
 project:
-  title: "Ultimate Chess Clock"
+  title: "Robot Signal Monitor"
   author: "Guitar-Fan"
-  description: "A two-player digital chess clock with setup controls and timeout status."
+  discord: ""
+  description: "Four-channel programmable pattern, edge and pulse-duration diagnostic trigger."
   language: "SystemVerilog"
-  clock_hz: 100000000
-  top_module: "tt_um_guitarfan_ultimate_chess_clock"
-tile:
-  width_um: 160
-  height_um: 100
-source_files:
-  - "tt_um_guitarfan_ultimate_chess_clock.v"
-  - "ultimate_chess_clock.sv"
-# The current module does not yet use the required tt_um_* wrapper interface.
-# Add the template wrapper and update top_module/source_files before submission.
+  clock_hz: 10000000
+  tiles: "1x1"
+  top_module: "tt_um_guitarfan_robot_monitor"
+  source_files:
+    - "tt_um_guitarfan_robot_monitor.sv"
 pinout:
-  ui[0]: "TBD: one_second_tick"
-  ui[1]: "TBD: player1_button"
-  ui[2]: "TBD: player2_button"
-  ui[3]: "TBD: mode_button"
-  ui[4]: "TBD: plus_button"
-  ui[5]: "TBD: minus_button"
-  ui[6]: ""
-  ui[7]: ""
-  uo[0]: "TBD: player1_display[0]"
-  uo[1]: "TBD: player1_display[1]"
-  uo[2]: "TBD: player1_display[2]"
-  uo[3]: "TBD: player1_display[3]"
-  uo[4]: "TBD: player1_display[4]"
-  uo[5]: "TBD: player1_display[5]"
-  uo[6]: "TBD: player1_display[6]"
-  uo[7]: "TBD: player1_display[7]"
-  uio[0]: "TBD: player2_display[0]"
-  uio[1]: "TBD: player2_display[1]"
-  uio[2]: "TBD: player2_display[2]"
-  uio[3]: "TBD: player2_display[3]"
-  uio[4]: "TBD: player2_display[4]"
-  uio[5]: "TBD: player2_display[5]"
-  uio[6]: "TBD: player2_display[6]"
-  uio[7]: "TBD: player2_display[7]"
+  ui[0]: "MON0"
+  ui[1]: "MON1"
+  ui[2]: "MON2"
+  ui[3]: "MON3"
+  ui[4]: "ARM"
+  ui[5]: "CLEAR"
+  ui[6]: "CONFIG_DATA"
+  ui[7]: "CONFIG_CLOCK"
+  uo[0]: "TRIGGER_LATCHED"
+  uo[1]: "TRIGGER_PULSE"
+  uo[2]: "ARMED"
+  uo[3]: "PATTERN_MATCH"
+  uo[4]: "MON0_SYNC"
+  uo[5]: "MON1_SYNC"
+  uo[6]: "MON2_SYNC"
+  uo[7]: "MON3_SYNC"
+  uio[0]: "CONFIG_COMMIT (input)"
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+yaml_version: 6

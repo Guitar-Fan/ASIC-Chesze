@@ -21,3 +21,8 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+/build/
+/test/sim_build/
+/test/results.xml
+/test/gate_level_netlist.v

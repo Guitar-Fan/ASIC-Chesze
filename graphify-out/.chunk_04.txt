@@ -1,1 +1,0 @@
-/config/workspace/ASIC-Chesze/test/README.md

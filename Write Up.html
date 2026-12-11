@@ -227,12 +227,6 @@
       <p>I had been reading <em>Getting Started with FPGAs</em> by Russell Merrick, and started thinking more about dedicated hardware. A microcontroller runs instructions. A circuit can keep checking a condition while the microcontroller is busy doing something else. That seemed useful for robotics, where a fault might come and go before the software gets around to noticing it.</p>
       <p>So my design became a four-input signal monitor. For example, imagine a motor-enable signal and a motor driver's fault signal. I can tell my chip to trigger only when both are high, then remember that event after the fault disappears. Another possible rule is detecting two control signals that should never overlap. It doesn't fix the robot, but it tells me something worth investigating happened.</p>
       <p>I'm calling it a glitch detector, though there is a limit to that name. This is a clocked digital monitor, not something that catches every tiny electrical spike. A cheap microcontroller with the right peripherals could do parts of this too. The advantage I wanted was my own configurable checking logic running every clock cycle, without waiting for a software loop or interrupt handler. The robot's main controller can get on with its other jobs.</p>
-      <p><strong>This is for diagnostics, not safety.</strong> It doesn't drive motors, stop a dangerous machine, or store a whole recording of the signals. Its trigger could tell an oscilloscope or logic analyzer when to capture the interesting part. For now, I have simulation results, a routed ASIC layout, and a real FPGA test—not a tested manufactured chip.</p>
-
-      <figure>
-        <img src="asic-assets/architecture.svg" alt="Four monitored signals pass through synchronizers and trigger logic; a controller supplies the configuration and a measuring instrument can receive the trigger.">
-        <figcaption>The idea in one diagram. The monitor decides when an event matters; another instrument would capture the details. That instrument connection is an intended use, not part of the hardware demonstration below.</figcaption>
-      </figure>
 
       <h2>Turning that into Verilog</h2>
       <p>The main file is <code>src/tt_um_guitarfan_robot_monitor.sv</code>. I used SystemVerilog, which looks like programming but describes hardware. This took a little getting used to. I'm not writing a loop that a processor runs as fast as it can. I'm describing registers and logic gates that exist together, with the registers updating on clock edges.</p>
@@ -326,7 +320,7 @@ python3 scripts/export_artifacts.py</code></pre>
         <a href="asic-assets/chip-layout.png"><img src="asic-assets/chip-layout.png" width="1000" height="470" alt="Rendered routed GF180MCU layout of the signal monitor, with standard cells and coloured wiring layers."></a>
         <figcaption>The actual routed layout, rendered using KLayout through LibreLane. It's 340 × 160 µm, about a third of a millimetre wide. The colours represent different layout layers, not lights on a finished chip.</figcaption>
       </figure>
-      <p>The final local run reported zero Magic design-rule violations, routing violations, antenna violations and layout-versus-schematic errors. Setup and hold timing checks passed too, with about +51.51 ns and +0.163 ns worst slack. Positive slack means margin against those timing requirements. The standard-cell area was 14,288.6 µm² with 759 instances, including physical support cells—not 759 lines of code or an equivalent-gate count.</p>
+      <p>The final local run reported zero Magic design-rule violations, routing violations, antenna violations and layout-versus-schematic errors. Setup and hold timing checks passed too, with about +51.51 ns and +0.163 ns worst slack. Positive slack means margin against those timing requirements. The standard-cell area was 14,288.6 µm² with 759 instances, including physical support cells.</p>
       <p>One check is still important to call out: the separate KLayout DRC runset wasn't available for this GF180 setup, so that check was skipped. Magic DRC did run, and KLayout could render the layout, but rendering isn't DRC. These are local implementation results, not complete foundry signoff or proof the shuttle has accepted my design.</p>
       <p>At this point I had a physical layout and simulation evidence. The next question was the obvious one: would the logic work outside a simulator?</p>
       <section id="actual-fpga">
@@ -378,7 +372,7 @@ python3 scripts/export_artifacts.py</code></pre>
           The terminal finishes with <strong>“PASS: 5 real FPGA input/output checks.”</strong> Before starting, I disarmed the monitor to clear any previously remembered event. At the end, I deliberately applied the matching inputs again, leaving it running with a triggered output of <code>0x99</code>.
         </p>
 
-        <h3>What this proves—and what it does not</h3>
+        <h3>What this proves</h3>
 
         <p>
           This test demonstrates the central idea on a physical FPGA: <strong>detect the chosen combination, remember it after the signals disappear, and clear that memory when requested.</strong> It is more than a simulation, but it is not a test of a manufactured ASIC or a complete robot. These five checks cover the demonstrated pattern-detection mode, not every configuration. The terminal also does not measure the brief trigger pulse or prove timing accuracy; checking those would need suitable measurement equipment. My design is a diagnostic aid, not a motor controller or safety interlock.

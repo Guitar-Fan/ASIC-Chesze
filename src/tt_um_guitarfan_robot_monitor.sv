@@ -1,4 +1,4 @@
-// Four-channel robotics diagnostic trigger. Not a safety interlock.
+// Four-channel robotics diagnostic trigger. Similar to a supervisor IC, such as TI TPS3851.
 `default_nettype none
 module tt_um_guitarfan_robot_monitor (
     input wire [7:0] ui_in,

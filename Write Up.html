@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotics Glitch Detector ASIC Design</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #2b2b2b;
+      --heading-color: #111111;
+      --accent-color: #2699b8;
+      --caption-color: #666666;
+      --code-bg: #f6f8fa;
+      --border-color: #e1e4e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-bleed Hero Banner */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background-color: #1e4630;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.45);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #143020;
+    }
+
+    /* Floating Top-Left Brand Badge */
+    .site-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #ffffff;
+      color: #222222;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .site-badge span {
+      font-weight: 400;
+      color: #555555;
+    }
+
+    /* Main Centered Reading Column */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--heading-color);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-top: 52px;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-top: 36px;
+      margin-bottom: 16px;
+    }
+
+    p {
+      margin-bottom: 22px;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    ul {
+      margin: 0 0 24px 28px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    /* Image Placeholder Frames */
+    figure {
+      margin: 36px 0;
+      text-align: center;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      height: 340px;
+      background-color: #f3f4f6;
+      border: 1px dashed #cbd5e1;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      gap: 6px;
+    }
+
+    .img-placeholder.tall {
+      height: 440px;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--caption-color);
+    }
+
+    /* Inline Code & Code Blocks */
+    code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85em;
+      background-color: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: #24292e;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: 0.82rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--caption-color);
+    }
+    figure img { display:block; width:100%; height:auto; }
+    ol { margin:0 0 24px 28px; }
+    .wide-wave { width:calc(100vw - 48px); max-width:1200px; position:relative; left:50%; transform:translateX(-50%); }
+    .hero-banner { height:180px; }
+    @media(max-width:600px) { body { font-size:17px; } h1 { font-size:1.9rem; } pre { padding:12px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Top Full-Width Header Image -->
+  <header class="hero-banner">
+    <a href="#" class="site-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+      </svg>
+      <div>ASIC<span>-Chesze</span></div>
+    </a>
+    Robotics signal monitor / GF180MCU
+  </header>
+
+  <!-- Centered Single-Column Article -->
+  <main class="container">
+    <article>
+      <h1>Robotics Glitch Detector ASIC Design</h1>
+
+      <p>I'm interested in robotics, and I mostly work with microcontrollers. Thanks to the Hack Club ASIC YSWS, I got the chance to design my own integrated circuit. Which is pretty cool, but first I had to figure out what to actually use that opportunity for. I didn't want to make something that was just a worse version of a cheap ESP32.</p>
+      <p>I had been reading <em>Getting Started with FPGAs</em> by Russell Merrick, and started thinking more about dedicated hardware. A microcontroller runs instructions. A circuit can keep checking a condition while the microcontroller is busy doing something else. That seemed useful for robotics, where a fault might come and go before the software gets around to noticing it.</p>
+      <p>So my design became a four-input signal monitor. For example, imagine a motor-enable signal and a motor driver's fault signal. I can tell my chip to trigger only when both are high, then remember that event after the fault disappears. Another possible rule is detecting two control signals that should never overlap. It doesn't fix the robot, but it tells me something worth investigating happened.</p>
+      <p>I'm calling it a glitch detector, though there is a limit to that name. This is a clocked digital monitor, not something that catches every tiny electrical spike. A cheap microcontroller with the right peripherals could do parts of this too. The advantage I wanted was my own configurable checking logic running every clock cycle, without waiting for a software loop or interrupt handler. The robot's main controller can get on with its other jobs.</p>
+      <p><strong>This is for diagnostics, not safety.</strong> It doesn't drive motors, stop a dangerous machine, or store a whole recording of the signals. Its trigger could tell an oscilloscope or logic analyzer when to capture the interesting part. For now, I have simulation results, a routed ASIC layout, and a real FPGA test—not a tested manufactured chip.</p>
+
+      <figure>
+        <img src="asic-assets/architecture.svg" alt="Four monitored signals pass through synchronizers and trigger logic; a controller supplies the configuration and a measuring instrument can receive the trigger.">
+        <figcaption>The idea in one diagram. The monitor decides when an event matters; another instrument would capture the details. That instrument connection is an intended use, not part of the hardware demonstration below.</figcaption>
+      </figure>
+
+      <h2>Turning that into Verilog</h2>
+      <p>The main file is <code>src/tt_um_guitarfan_robot_monitor.sv</code>. I used SystemVerilog, which looks like programming but describes hardware. This took a little getting used to. I'm not writing a loop that a processor runs as fast as it can. I'm describing registers and logic gates that exist together, with the registers updating on clock edges.</p>
+      <p>The chip has four signal inputs, ARM and CLEAR controls, and a small serial configuration interface. ARM means start watching. CLEAR removes the remembered event and prevents new events while held high. There are two event outputs: a short pulse and a remembered flag. At my target clock of 10 MHz, one cycle is 100 nanoseconds. That's too quick for a person to see, which is why the remembered flag matters.</p>
+
+      <h3>Outside signals don't follow my clock</h3>
+      <p>A wire from a robot can change whenever it wants, including right as my circuit samples it. That can make a storage element temporarily uncertain, called metastability. So the inputs go through two stages of registers before the detection logic uses them:</p>
+      <pre><code>always @(posedge clk) begin
+    if (!rst_n) begin
+        sync_meta  &lt;= 9'd0;
+        sync_level &lt;= 9'd0;
+    end else begin
+        sync_meta  &lt;= {uio_in[0], ui_in};
+        sync_level &lt;= sync_meta;
+    end
+end</code></pre>
+      <p>The <code>&lt;=</code> assignments update together at the end of the simulation step, so the second register gets the first register's <em>previous</em> value. It gives the first stage time to settle. This reduces the risk, not magically removes it. It also adds delay, can miss short pulses, and doesn't guarantee several changing wires are captured as one perfectly simultaneous group.</p>
+
+      <h3>Deciding what counts as a fault</h3>
+      <p>I didn't want it permanently wired to one particular robot. The configuration has a four-bit mask and a four-bit pattern. A 1 in the mask means “this input matters.” A 0 means “ignore this one.”</p>
+      <pre><code>wire pattern_match = ((signals &amp; config_reg[3:0]) ==
+                      (config_reg[7:4] &amp; config_reg[3:0]));</code></pre>
+      <p>For the motor example, inputs 0 and 3 matter, so the mask is <code>1001</code>. I want both high, so the pattern is also <code>1001</code>. Inputs 1 and 2 can change without affecting the result. The comparison above masks both sides, then asks whether they are equal.</p>
+      <p>There are three detection modes, plus disabled:</p>
+      <ul>
+        <li><strong>Pattern:</strong> the chosen inputs match the rule.</li>
+        <li><strong>Edge:</strong> a selected input changes from low to high, or high to low, while the pattern matches. I compare its current sampled value with the previous cycle's value.</li>
+        <li><strong>High-duration:</strong> a selected input stays high while the pattern matches, for a chosen number of consecutive cycles. If the condition disappears, the counter starts over.</li>
+      </ul>
+      <p>The duration counter is 16 bits, with thresholds of <code>256 &lt;&lt; exponent</code> cycles. The exponent goes from 0 to 7. At 10 MHz that gives 25.6 microseconds to 3.2768 milliseconds. It's measuring consecutive time, not adding up lots of separate short pulses.</p>
+      <p>Once a valid event happens, the pulse goes high for one cycle and the latched flag stays high. Disarming, clearing, reset, or disabling the tile removes the remembered state. Reset also puts the configuration back into disabled mode, so it doesn't start reporting events before I've configured it.</p>
+
+      <h3>Sending it a rule</h3>
+      <p>I kept configuration fairly simple: shift in a 16-bit word, most significant bit first, while disarmed, then pulse COMMIT. The word contains the mask, pattern, mode, selected channel, edge direction and duration exponent. The design only accepts exactly 16 bits; it rejects incomplete or oversized frames and ignores configuration writes while armed.</p>
+      <p>The serial clock is sampled too. Each high or low level needs at least four system clocks, with data stable before the rising edge and the clock low during COMMIT. Sending it slowly is fine. Sending it too fast and losing a bit isn't. The <code>scripts/config_word.py</code> helper packs the settings into a word.</p>
+
+      <h2>Testbenches: trying to prove myself wrong</h2>
+      <p>A design compiling doesn't mean it works. A testbench is the simulated setup around the circuit: it supplies the clock and inputs, then checks the outputs. That code isn't part of the chip being manufactured.</p>
+      <p>In <code>test/robot_monitor_tb.sv</code>, I tested all 4,096 combinations of mask, pattern and four-bit input. I also tested both edge directions on every channel, every duration exponent at its boundary, configuration framing, and the reset, enable, clear and latch behavior. The regression passed <strong>85,829 checks</strong>. That's checks in simulation, not 85,829 physical experiments.</p>
+      <p>The counter boundary was one thing I really wanted checked. On the 256th qualifying cycle the old counter value is 255, so that's the value the logic compares before incrementing. Comparing with 256 there would trigger one cycle late. Also, 100 good cycles, a gap, then 156 good cycles must not count as 256 consecutive cycles.</p>
+      <p>I used Icarus Verilog for the simulation, Verilator for lint, and Yosys for synthesis checks. There is also a separate Python/Cocotb smoke test of the top-level interface. The main local checks can be run with:</p>
+      <pre><code>make -C test all synth</code></pre>
+      <p>I also ran the Cocotb smoke test against the final routed netlist using functional cell models and unit delays. That checks the built circuit's logic in that model. It isn't a detailed extracted-delay timing simulation.</p>
+
+      <h2>Reading the VCD waves</h2>
+      <p>Big pass counts are useful, but I wanted to actually see an event. I ran a smaller self-checking example in EDA Playground with Icarus Verilog 12.0 and viewed it in EPWave. The original development sandbox had stopped by then, so that demonstration used a restored copy of the saved design, not a fresh checkout check of GitHub. It passed six focused latch checks plus the unused-I/O checks.</p>
+      <p>A VCD, or Value Change Dump, is a file of signal values and the simulated times they change. EPWave reads that file and draws the lines. GTKWave can read the same format, but this screenshot is EPWave. In the small bench, these commands start the recording after reset and configuration:</p>
+      <pre><code>`timescale 1ns/1ps
+$dumpfile("dump.vcd");
+$dumpvars(0, tb);</code></pre>
+      <p><code>$dumpvars(0, tb)</code> records the bench and its submodules. These are simulator commands, not circuitry. The timescale makes a delay of <code>#50</code> equal 50 ns, so toggling the clock every 50 ns produces 10 MHz. The VCD uses picosecond timestamps; that doesn't mean my hardware has picosecond accuracy.</p>
+      <figure class="wide-wave">
+        <a href="asic-assets/waveform.png"><img src="asic-assets/waveform.png" width="1480" height="330" alt="EPWave traces showing fault alone ignored, the matching motor-enable and fault combination triggering, a one-cycle pulse, and a held event cleared later."></a>
+        <figcaption>Actual RTL simulation. Read from left to right. The ruler is in picoseconds: 22,000,000 ps means 22 microseconds. Click the image to open it at full size.</figcaption>
+      </figure>
+      <p>The useful names are <code>motor_enable</code> and <code>fault</code> for the two example inputs, <code>sampled_inputs</code> for their synchronized values, <code>pattern_match</code>, <code>trigger_pulse</code>, and <code>triggered</code> for the remembered result. <code>arm</code> starts monitoring and <code>clear_event</code> clears it. The trace called <code>phase</code> is just a testbench bookmark, not a register inside my ASIC.</p>
+      <ol>
+        <li>ARM rises at 21.200 µs. Monitoring starts after synchronization, without a false trigger.</li>
+        <li>Fault rises at 21.700 µs, but motor-enable is still low. The sampled input bus is 8 (binary <code>1000</code>), so it doesn't match the required 9 (<code>1001</code>).</li>
+        <li>Motor-enable rises at 22.200 µs. The sampled bus reaches 9 at 22.350 µs, and the trigger pulse and latch rise at 22.450 µs.</li>
+        <li>The pulse falls at 22.550 µs: one 100 ns clock cycle later. The latch stays high.</li>
+        <li>Both inputs go low at 22.700 µs. The pattern stops matching, but <code>triggered</code> is still high. That's the memory part working.</li>
+        <li>CLEAR rises at 23.200 µs and the latch clears at 23.450 µs, after synchronization and the decision edge.</li>
+      </ol>
+      <p>That little sequence shows why I wanted this circuit: a condition can disappear, but the evidence that it happened doesn't immediately disappear with it. The 250 ns response shown here depends on when these particular inputs changed relative to the clock. It's not a universal delay guarantee. The bench changes inputs on falling edges and checks after rising-edge updates settle, to avoid the test racing the design.</p>
+
+      <h2>Getting from Verilog to a GDS file</h2>
+      <p>I worked in a browser-based VS Code workspace with my <a href="https://github.com/Guitar-Fan/ASIC-Chesze">ASIC-Chesze repository</a>. The name comes from an older chess-clock idea; that work is archived under <code>legacy/chess-clock/</code>. I didn't need both designs mixed together.</p>
+      <p>The physical build used LibreLane with the GF180MCU D process. The PDK, or process design kit, supplies the cell libraries and manufacturing rules for that process. Nix supplied the tool environment and Ciel handled the PDK. My local configuration targets a 340 × 160 micrometre tile and a 100 ns clock period.</p>
+      <p>The rough order is:</p>
+      <ol>
+        <li><strong>Synthesis:</strong> Yosys turns the HDL into connected logic cells. This is a netlist: the parts and their connections.</li>
+        <li><strong>Floorplanning and placement:</strong> the physical tools define the area and decide where the cells should go.</li>
+        <li><strong>Clock-tree synthesis:</strong> buffers distribute the clock to the registers. A clock can't just drive unlimited things with no electrical consequences.</li>
+        <li><strong>Routing:</strong> OpenROAD connects the placed cells with actual wire geometry.</li>
+        <li><strong>Checking:</strong> tools check geometry rules, connectivity, and whether the signals can meet the timing constraints.</li>
+        <li><strong>Export:</strong> the flow produces the GDS layout, netlists, reports, and a rendered view.</li>
+      </ol>
+      <p>The project has helpers for running the local flow and exporting its results:</p>
+      <pre><code>bash scripts/run_flow.sh
+# Exports can also be refreshed separately:
+python3 scripts/export_artifacts.py</code></pre>
+      <p>Those aren't standalone magic commands: they need the LibreLane/Nix environment, the right PDK and the repository files. The local flow settings live in <code>src/config.json</code>. A GDS file contains the geometric layers used to describe the physical chip. It's not the same thing as an FPGA bitstream, which programs a reusable FPGA.</p>
+
+      <h3>The annoying parts</h3>
+      <p>Some older notes said the tools were already installed. The current sandbox disagreed. Getting the executables, PDK and Nix binary cache sorted was part of the work before the design could even run through the physical tools. So, lesson learned: instructions from an old machine aren't the machine itself.</p>
+      <p>Cocotb also didn't like the environment's Python 3.14 with the pinned version I was using. Using a Python 3.13 virtual environment fixed that. Not every error in a chip project is an error in the chip.</p>
+      <p>Then the first routed designs finished, but the clock tree still had fanout and capacitance warnings. Basically one part of the clock network was trying to drive too much load. I adjusted clock-buffer choices and spacing. Another run left a small slew violation, meaning a transition was too slow, so I increased the design-repair slew margins. The final run cleared those checked violations. Finishing a command and passing its checks turned out to be two different milestones.</p>
+
+      <figure>
+        <a href="asic-assets/chip-layout.png"><img src="asic-assets/chip-layout.png" width="1000" height="470" alt="Rendered routed GF180MCU layout of the signal monitor, with standard cells and coloured wiring layers."></a>
+        <figcaption>The actual routed layout, rendered using KLayout through LibreLane. It's 340 × 160 µm, about a third of a millimetre wide. The colours represent different layout layers, not lights on a finished chip.</figcaption>
+      </figure>
+      <p>The final local run reported zero Magic design-rule violations, routing violations, antenna violations and layout-versus-schematic errors. Setup and hold timing checks passed too, with about +51.51 ns and +0.163 ns worst slack. Positive slack means margin against those timing requirements. The standard-cell area was 14,288.6 µm² with 759 instances, including physical support cells—not 759 lines of code or an equivalent-gate count.</p>
+      <p>One check is still important to call out: the separate KLayout DRC runset wasn't available for this GF180 setup, so that check was skipped. Magic DRC did run, and KLayout could render the layout, but rendering isn't DRC. These are local implementation results, not complete foundry signoff or proof the shuttle has accepted my design.</p>
+      <p>At this point I had a physical layout and simulation evidence. The next question was the obvious one: would the logic work outside a simulator?</p>
+      <section id="actual-fpga">
+        <h2>running my design on an Actual FPGA</h2>
+
+        <p>
+          A simulation lets me test my design inside a computer. Next, I wanted to find out whether it worked on actual hardware. I used a remotely accessible Tiny Tapeout board at <a href="https://tinytapeout.fpgas.online/board/fpga-1/">fpgas.online</a>, with a live camera and a terminal for sending commands and reading the results.
+        </p>
+
+        <p>
+          An FPGA is a chip whose internal digital circuits can be reconfigured. Instead of waiting for my custom chip to be manufactured, I can load a version of my logic into this reusable chip and try it out. I loaded <code>tt_um_guitarfan_robot_monitor.bin</code>, the FPGA programming file generated by my project's Tiny Tapeout GitHub workflow, onto the board's iCE40UP5K FPGA.
+        </p>
+
+        <figure>
+          <a href="asic-assets/fpga-camera.png" target="_blank" rel="noopener"><img src="asic-assets/fpga-camera.png" width="414" height="350" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:4px" alt="Screenshot of the remote board's live camera feed, showing stacked circuit boards, a lit green display and an orange indicator."></a>
+          <figcaption>The actual remote hardware during the test. This photo shows the setup, not a readable fault indicator: I used the terminal below to check my design's outputs.</figcaption>
+        </figure>
+
+        <h3>Giving it a fault to catch</h3>
+
+        <p>
+          For this demonstration, I configured one simple rule: <strong>remember a fault if it happens while the motor is enabled.</strong> Think of it like a warning light that stays on even after the problem disappears, so someone has a chance to investigate it.
+        </p>
+
+        <p>
+          There was no motor connected for this test. The board's controller supplied electrical input signals representing “motor enabled” and “fault present,” then read the FPGA's output pins. A short Python test controlled that sequence. The controller supplied the test conditions; my logic running in the FPGA had to detect and remember them. I set its clock to <strong>10 MHz</strong>, or ten million clock cycles per second.
+        </p>
+
+        <figure>
+          <a href="asic-assets/fpga-terminal.png" target="_blank" rel="noopener"><img src="asic-assets/fpga-terminal.png" width="606" height="422" style="display:block;width:100%;max-width:606px;height:auto;margin:0 auto;border:1px solid var(--border-color);border-radius:4px" alt="Actual hardware terminal results: robot monitor at 10000000 Hz, five passing input/output checks for arming, fault alone, triggering, remembering the trigger, and clearing."></a>
+          <figcaption>Readbacks from the FPGA, not simulated results. Each “read” value was checked against the expected value; a mismatch would have stopped the test with an error.</figcaption>
+        </figure>
+
+        <h3>Reading the results without knowing chip design</h3>
+
+        <ul>
+          <li><strong>Armed, no fault:</strong> monitoring is switched on, but there is nothing to report. The output reads <code>0x4</code>.</li>
+          <li><strong>Fault alone:</strong> the fault signal is on, but the motor-enable signal is off. The output reads <code>0x84</code>, with the trigger still off. This checks that it does not report the wrong combination.</li>
+          <li><strong>Motor + fault:</strong> both signals are now on. The output reads <code>0x99</code>, including an active trigger. This is the event I wanted it to catch.</li>
+          <li><strong>Inputs off:</strong> I remove both event signals, but leave monitoring enabled. The output reads <code>0x1</code>: the trigger is still on. It remembers what happened.</li>
+          <li><strong>Clear:</strong> I send the clear signal. The output returns to <code>0x4</code>, with the trigger off and monitoring still enabled.</li>
+        </ul>
+
+        <p>
+          Those <code>0x</code> numbers are just a compact way to display several output pins together. The important detail is that the lowest bit represents the remembered trigger: it is off in <code>0x4</code> and <code>0x84</code>, and on in <code>0x99</code> and <code>0x1</code>. The other bits include the monitored inputs and status information, so a larger number does not mean a bigger fault.
+        </p>
+
+        <p>
+          The terminal finishes with <strong>“PASS: 5 real FPGA input/output checks.”</strong> Before starting, I disarmed the monitor to clear any previously remembered event. At the end, I deliberately applied the matching inputs again, leaving it running with a triggered output of <code>0x99</code>.
+        </p>
+
+        <h3>What this proves—and what it does not</h3>
+
+        <p>
+          This test demonstrates the central idea on a physical FPGA: <strong>detect the chosen combination, remember it after the signals disappear, and clear that memory when requested.</strong> It is more than a simulation, but it is not a test of a manufactured ASIC or a complete robot. These five checks cover the demonstrated pattern-detection mode, not every configuration. The terminal also does not measure the brief trigger pulse or prove timing accuracy; checking those would need suitable measurement equipment. My design is a diagnostic aid, not a motor controller or safety interlock.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
